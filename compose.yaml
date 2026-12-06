@@ -16,7 +16,7 @@ services:
       args:
         INSTALL_MODEL: "1"
     ports:
-      - "127.0.0.1:8001:8000"
+      - "127.0.0.1:${CORA_MODEL_PORT:-8001}:8000"
     environment:
       CORA_BACKEND: qwen
       CORA_DB: /app/runtime/cora.sqlite3

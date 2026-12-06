@@ -105,11 +105,11 @@ CORA_ADAPTER=/app/models/cora-sft \
 
 按 `task_id` 跨两个来源模型分组后再拆成 train/dev/test。同一任务的多次运行只进入一个 split。提取真实 assistant 工具调用，转换为与推理一致的 JSON action planner 格式；不把测试集用于 SFT。清单见 `artifacts/data_manifest.json`。
 
-LoRA 只训练 `q_proj` / `v_proj`，r=8，alpha=16。仅 assistant completion 计算 loss，prompt 和 padding 标签为 -100；过长样本跳过并计数。完整训练默认 2 epochs，CPU 可能耗时很长。可以用兼容 GPU 执行同一脚本：
+LoRA 只训练 `q_proj` / `v_proj`，r=8，alpha=16。仅 assistant completion 计算 loss，prompt 和 padding 标签为 -100；过长样本跳过并计数。当前完整训练默认长度为 6144、2 epochs，CPU 可能耗时很长。4096 的旧验证设置会过滤掉有效训练集里的退货、换货和商品修改样本，因此不适合正式训练。可以用兼容 GPU 执行同一脚本：
 
 ```bash
 .venv/bin/python -m training.sft --model models/qwen-base --device cuda \
-  --max-length 4096 --epochs 2 --output models/cora-sft
+  --max-length 6144 --epochs 2 --sampling balanced --output models/cora-sft
 ```
 
 先验证流程的短训练：
@@ -117,10 +117,31 @@ LoRA 只训练 `q_proj` / `v_proj`，r=8，alpha=16。仅 assistant completion �
 ```bash
 .venv/bin/python -m training.sft --model models/qwen-base --device cpu \
   --max-examples 128 --max-steps 16 --gradient-accumulation 1 \
+  --max-length 4096 --sampling uniform \
   --output models/cora-sft-smoke
 ```
 
 训练目录包含 adapter、tokenizer 和 `training_run.json`，记录数据 hash、实际步数、设备、时间和 loss。短训练的 adapter 主要证明端到端流程可用；应根据 dev 结果选定训练设置，再进行一次 test 评估。
+
+### Apple Silicon 的扩展训练
+
+Mac 上可使用独立的 MLX 环境，保留 CPU/FastAPI 服务使用的 PyTorch 环境：
+
+```bash
+uv venv --python 3.11 .venv-mlx
+uv pip install --python .venv-mlx/bin/python -r requirements-mlx.txt
+.venv/bin/python -m training.prepare_mlx --max-length 6144
+.venv-mlx/bin/python -m training.mlx_sft --steps 128 --eval-every 32 \
+  --dev-examples 16 --adapter models/cora-sft-smoke --output models/cora-sft
+```
+
+预编码使用与 CPU 服务相同的 tokenizer，保留 task-disjoint train/dev 划分，测试集不参与训练。6144 长度下有 2,738 条有效训练样本，覆盖全部 11 类动作。每步先均匀选择动作类别，再从对应训练样本中抽样；验证子集固定且按动作分层。以验证 loss 选 checkpoint，而不是自动采用最后一步。
+
+脚本使用原始冻结的 Qwen 权重，无量化；LoRA 矩阵导出为标准 PEFT 格式，供同一个 CPU/Docker API 加载。训练与部署之间的矩阵转置、缩放和 CPU 加载均有验证。模型仅为回复位置计算词表投影，保持原本的 masked causal cross-entropy；数值和梯度等价性有测试。
+
+进度：`models/cora-sft/progress.json`；最新/最佳权重：`latest/`、`best/`；完整记录：`artifacts/training_run_extended.json`。成功结束后，根目录的 adapter 文件对应最佳验证 checkpoint。训练时先暂停模型推理容器，完成后再恢复。
+
+PyTorch MPS 的长上下文 float16 检查出现过非有限梯度，该权重未用于部署；本机扩展训练采用 MLX。PyTorch 路径仍支持 CPU/CUDA、检查点恢复和可选均衡采样。
 
 ### 可选 DPO
 
@@ -234,6 +255,7 @@ docker compose stop
 - 模型找不到：运行下载脚本，检查 `CORA_MODEL` 路径；离线模式要求权重已下载。
 - macOS HTTPS 证书失败：可在下载命令前设置 `SSL_CERT_FILE=/etc/ssl/cert.pem REQUESTS_CA_BUNDLE=/etc/ssl/cert.pem`，保留证书验证。
 - 端口占用：更换映射，例如 `8010:8000`。
+- 模型服务端口可用 `CORA_MODEL_PORT` 设置；默认 8001。设为 8000 时，先停止占用该端口的 demo 服务。
 - 模型返回 error：查看审计事件、重试/补全请求。不要用 demo 的成功结果替代模型评估。
 
 ## 来源

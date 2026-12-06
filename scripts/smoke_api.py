@@ -7,6 +7,19 @@ import urllib.parse
 import urllib.request
 
 
+def wait_for_health(request, wait_seconds):
+    deadline = time.monotonic() + wait_seconds
+    while True:
+        try:
+            return request("/health")
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            # A published Docker port may reset a connection before Uvicorn has
+            # finished starting. Retry only this read, never order mutations.
+            if time.monotonic() >= deadline:
+                raise
+            time.sleep(1)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--url", default="http://127.0.0.1:8000")
@@ -22,15 +35,7 @@ def main():
         with urllib.request.urlopen(req, timeout=120) as response:
             return json.load(response)
 
-    deadline = time.monotonic() + args.wait
-    while True:
-        try:
-            health = request("/health")
-            break
-        except (urllib.error.URLError, TimeoutError):
-            if time.monotonic() >= deadline:
-                raise
-            time.sleep(1)
+    health = wait_for_health(request, args.wait)
     first = request("/chat", {"message": "Cancel #W1001 because it is no longer needed.",
                               "identity": {"email": "alice@example.com"}})
     token = first["session_id"]

@@ -1,0 +1,4 @@
+# Apple Silicon training only. Install in .venv-mlx, separate from PyTorch serving.
+mlx-lm==0.32.2
+mlx==0.32.2
+transformers==5.7.0

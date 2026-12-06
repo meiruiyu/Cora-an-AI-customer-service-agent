@@ -1,0 +1,12 @@
+{
+  "platform": "macOS-15.6.1-arm64-arm-64bit",
+  "architecture": "arm64",
+  "python": "3.11.5",
+  "packages": {
+    "mlx": "0.32.2",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.7.0",
+    "numpy": "2.4.6",
+    "safetensors": "0.8.0"
+  }
+}

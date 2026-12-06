@@ -1,4 +1,5 @@
 .venv/
+.venv-*/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
@@ -17,6 +18,7 @@ models/cora-sft-smoke/*
 data/upstream/*.json
 !data/upstream/sources.json
 data/processed/*.jsonl
+data/processed-mlx/
 artifacts/*
 !artifacts/.gitkeep
 !artifacts/verification.json
@@ -32,3 +34,9 @@ artifacts/*
 !artifacts/docker_smoke.json
 !artifacts/docker_model_smoke.json
 !artifacts/docker_base_model_smoke.json
+!artifacts/data_manifest_extended.json
+!artifacts/training_run_extended.json
+!artifacts/evaluation_extended.json
+!artifacts/offline_extended.json
+!artifacts/live_model_smoke.json
+!artifacts/mlx_environment.json

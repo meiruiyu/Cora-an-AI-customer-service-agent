@@ -1,5 +1,6 @@
 .git
 .venv
+.venv-*
 __pycache__
 .pytest_cache
 .ruff_cache
@@ -7,6 +8,7 @@ models
 runtime
 data/upstream/*.json
 data/processed
+data/processed-mlx
 artifacts
 *.pdf
 .DS_Store
