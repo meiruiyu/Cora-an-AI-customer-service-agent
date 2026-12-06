@@ -1,0 +1,34 @@
+services:
+  cora:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      CORA_BACKEND: demo
+      CORA_DB: /app/runtime/cora.sqlite3
+    volumes:
+      - cora-demo:/app/runtime
+    restart: unless-stopped
+  cora-model:
+    profiles: [model]
+    build:
+      context: .
+      args:
+        INSTALL_MODEL: "1"
+    ports:
+      - "127.0.0.1:8001:8000"
+    environment:
+      CORA_BACKEND: qwen
+      CORA_DB: /app/runtime/cora.sqlite3
+      CORA_MODEL: /app/models/qwen-base
+      CORA_ADAPTER: ${CORA_ADAPTER:-}
+      CORA_DEVICE: cpu
+      CORA_LOCAL_FILES_ONLY: "1"
+      CORA_TORCH_THREADS: "4"
+    volumes:
+      - cora-model:/app/runtime
+      - ./models:/app/models:ro
+    restart: unless-stopped
+volumes:
+  cora-demo:
+  cora-model:

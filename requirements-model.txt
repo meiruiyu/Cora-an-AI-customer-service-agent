@@ -1,0 +1,2 @@
+# Local Qwen inference. No paid API key is required.
+-e .[model]

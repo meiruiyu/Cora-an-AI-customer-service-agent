@@ -1,0 +1,47 @@
+{
+  "model": "models/qwen-base",
+  "revision_requested": "main",
+  "model_commit": null,
+  "device": "cpu",
+  "seed": 42,
+  "train_examples": 128,
+  "train_skipped_long": 168,
+  "dev_examples": 32,
+  "steps": 16,
+  "elapsed_seconds": 951.3722416660166,
+  "train_sha256": "f4b712b362d3881e856d314fd018435b93b3c02d46732f9b978e7d86773cda4e",
+  "dev_sha256": "7167ef1d96b39360df2cc4a48a98351e175c7b5537c7deb4fa1546d4e3868dd0",
+  "train_metrics": {
+    "train_runtime": 626.0363,
+    "train_samples_per_second": 0.026,
+    "train_steps_per_second": 0.026,
+    "total_flos": 104735812684800.0,
+    "train_loss": 0.19456650642678142,
+    "epoch": 0.125
+  },
+  "dev_metrics": {
+    "eval_loss": 0.10712902247905731,
+    "eval_runtime": 324.6964,
+    "eval_samples_per_second": 0.099,
+    "eval_steps_per_second": 0.099,
+    "epoch": 0.125
+  },
+  "arguments": {
+    "model": "models/qwen-base",
+    "revision": "main",
+    "train": "data/processed/train.jsonl",
+    "dev": "data/processed/dev.jsonl",
+    "output": "models/cora-sft-smoke",
+    "max_length": 4096,
+    "max_examples": 128,
+    "max_steps": 16,
+    "epochs": 2,
+    "learning_rate": 0.0002,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "device": "cpu",
+    "threads": 4,
+    "seed": 42
+  },
+  "note": "Short runs validate the pipeline; they do not establish model quality."
+}

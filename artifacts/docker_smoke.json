@@ -1,0 +1,12 @@
+{
+  "health": {
+    "status": "ok",
+    "backend": "demo (deterministic; no model)",
+    "model_loaded": false,
+    "simulated_store": true
+  },
+  "cancel": "executed",
+  "processed_cancel": "blocked",
+  "audit_events": 6,
+  "result": "PASS"
+}

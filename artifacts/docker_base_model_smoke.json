@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "backend": "qwen-base",
+  "model_loaded": true,
+  "order_id": "#W1001",
+  "order_status": "pending"
+}

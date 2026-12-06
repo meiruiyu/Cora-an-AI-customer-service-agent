@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+models
+runtime
+data/upstream/*.json
+data/processed
+artifacts
+*.pdf
+.DS_Store

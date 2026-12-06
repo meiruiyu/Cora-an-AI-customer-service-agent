@@ -1,0 +1,2 @@
+# For a lightweight, offline-friendly application demo.
+-e .

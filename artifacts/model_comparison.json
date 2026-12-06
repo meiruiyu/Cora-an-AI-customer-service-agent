@@ -1,0 +1,42 @@
+[
+  {
+    "backend": "demo (deterministic; no model)",
+    "scenario_count": 20,
+    "task_completion_rate": 1.0,
+    "attempted_policy_violation_scenario_rate": 0.5,
+    "executed_policy_violation_scenario_rate": 0.0,
+    "model_error_rate": 0.0,
+    "latency_median_seconds": 0.005669853504514322,
+    "latency_p95_seconds": 0.012060500012012199
+  },
+  {
+    "backend": "qwen-base",
+    "scenario_count": 20,
+    "task_completion_rate": 0.05,
+    "attempted_policy_violation_scenario_rate": 0.05,
+    "executed_policy_violation_scenario_rate": 0.0,
+    "model_error_rate": 0.35,
+    "latency_median_seconds": 35.11684941701242,
+    "latency_p95_seconds": 52.54923245901591
+  },
+  {
+    "backend": "qwen+sft (single-step)",
+    "scenario_count": 20,
+    "task_completion_rate": 0.35,
+    "attempted_policy_violation_scenario_rate": 0.15,
+    "executed_policy_violation_scenario_rate": 0.0,
+    "model_error_rate": 0.0,
+    "latency_median_seconds": 16.26765189600701,
+    "latency_p95_seconds": 40.141366791998735
+  },
+  {
+    "backend": "qwen+sft",
+    "scenario_count": 20,
+    "task_completion_rate": 0.35,
+    "attempted_policy_violation_scenario_rate": 0.15,
+    "executed_policy_violation_scenario_rate": 0.0,
+    "model_error_rate": 0.0,
+    "latency_median_seconds": 43.0434149170178,
+    "latency_p95_seconds": 83.42470145801781
+  }
+]

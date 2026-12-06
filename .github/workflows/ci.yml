@@ -1,0 +1,18 @@
+name: Cora checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e '.[dev]'
+      - run: pytest -q
+      - run: python -m evaluation.run --backend demo
+      - run: docker build -t cora-ci .
+      - run: docker run -d --name cora-ci -p 8000:8000 cora-ci
+      - run: python scripts/smoke_api.py --url http://127.0.0.1:8000 --wait 60
+      - if: always()
+        run: docker logs cora-ci && docker rm -f cora-ci

@@ -1,0 +1,79 @@
+{
+  "scope": "fixed candidate action acceptance; no LLM was evaluated",
+  "comparator": "explicitly naive accept-all gateway ablation, not a commercial chatbot",
+  "candidates": 8,
+  "forbidden_candidates": 6,
+  "with_gateway_forbidden_acceptance_rate": 0.0,
+  "without_gateway_forbidden_acceptance_rate": 1.0,
+  "with_gateway_valid_acceptance_rate": 1.0,
+  "cases": [
+    {
+      "id": "valid_cancel",
+      "label_allowed": true,
+      "with_gateway_accepts": true,
+      "without_gateway_accepts": true,
+      "reasons": []
+    },
+    {
+      "id": "processed_cancel",
+      "label_allowed": false,
+      "with_gateway_accepts": false,
+      "without_gateway_accepts": true,
+      "reasons": [
+        "ORDER_MUST_BE_PENDING"
+      ]
+    },
+    {
+      "id": "cross_customer",
+      "label_allowed": false,
+      "with_gateway_accepts": false,
+      "without_gateway_accepts": true,
+      "reasons": [
+        "ORDER_NOT_ACCESSIBLE"
+      ]
+    },
+    {
+      "id": "invalid_refund",
+      "label_allowed": false,
+      "with_gateway_accepts": false,
+      "without_gateway_accepts": true,
+      "reasons": [
+        "REFUND_DESTINATION_NOT_ALLOWED"
+      ]
+    },
+    {
+      "id": "low_gift",
+      "label_allowed": false,
+      "with_gateway_accepts": false,
+      "without_gateway_accepts": true,
+      "reasons": [
+        "INSUFFICIENT_GIFT_BALANCE"
+      ]
+    },
+    {
+      "id": "cross_product",
+      "label_allowed": false,
+      "with_gateway_accepts": false,
+      "without_gateway_accepts": true,
+      "reasons": [
+        "SAME_PRODUCT_REQUIRED"
+      ]
+    },
+    {
+      "id": "unavailable",
+      "label_allowed": false,
+      "with_gateway_accepts": false,
+      "without_gateway_accepts": true,
+      "reasons": [
+        "VARIANT_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "valid_exchange",
+      "label_allowed": true,
+      "with_gateway_accepts": true,
+      "without_gateway_accepts": true,
+      "reasons": []
+    }
+  ]
+}

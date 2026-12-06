@@ -1,0 +1,177 @@
+{
+  "scope": "held-out successful tau-bench trajectory next-action prediction; not task completion",
+  "samples": 8,
+  "model": "models/qwen-base",
+  "adapter": "models/cora-sft-smoke",
+  "action_accuracy": 0.625,
+  "exact_action_arguments_accuracy": 0.25,
+  "invalid_output_rate": 0.0,
+  "results": [
+    {
+      "task_id": "11",
+      "target": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W7387996"
+        },
+        "reply": ""
+      },
+      "prediction": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W5490111"
+        },
+        "reply": ""
+      },
+      "action_correct": true,
+      "exact_action_arguments": false
+    },
+    {
+      "task_id": "83",
+      "target": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W9571698"
+        },
+        "reply": ""
+      },
+      "prediction": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W3069600"
+        },
+        "reply": ""
+      },
+      "action_correct": true,
+      "exact_action_arguments": false
+    },
+    {
+      "task_id": "45",
+      "target": {
+        "action": "exchange_delivered_order_items",
+        "arguments": {
+          "order_id": "#W9502127",
+          "payment_method_id": "paypal_2433177",
+          "item_ids": [
+            "6259501109"
+          ],
+          "new_item_ids": [
+            "7958300294"
+          ]
+        },
+        "reply": ""
+      },
+      "prediction": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W9502127"
+        },
+        "reply": ""
+      },
+      "action_correct": false,
+      "exact_action_arguments": false
+    },
+    {
+      "task_id": "108",
+      "target": {
+        "action": "get_product_details",
+        "arguments": {
+          "product_id": "1808611083"
+        },
+        "reply": ""
+      },
+      "prediction": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W1304208"
+        },
+        "reply": ""
+      },
+      "action_correct": false,
+      "exact_action_arguments": false
+    },
+    {
+      "task_id": "49",
+      "target": {
+        "action": "get_user_details",
+        "arguments": {
+          "user_id": "aarav_anderson_8794"
+        },
+        "reply": ""
+      },
+      "prediction": {
+        "action": "get_user_details",
+        "arguments": {
+          "user_id": "aarav_anderson_8794"
+        },
+        "reply": ""
+      },
+      "action_correct": true,
+      "exact_action_arguments": true
+    },
+    {
+      "task_id": "11",
+      "target": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W5490111"
+        },
+        "reply": ""
+      },
+      "prediction": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W5490111"
+        },
+        "reply": ""
+      },
+      "action_correct": true,
+      "exact_action_arguments": true
+    },
+    {
+      "task_id": "83",
+      "target": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W2598834"
+        },
+        "reply": ""
+      },
+      "prediction": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W3069600"
+        },
+        "reply": ""
+      },
+      "action_correct": true,
+      "exact_action_arguments": false
+    },
+    {
+      "task_id": "108",
+      "target": {
+        "action": "exchange_delivered_order_items",
+        "arguments": {
+          "order_id": "#W8353027",
+          "payment_method_id": "paypal_1679017",
+          "item_ids": [
+            "6245746168"
+          ],
+          "new_item_ids": [
+            "3112842858"
+          ]
+        },
+        "reply": ""
+      },
+      "prediction": {
+        "action": "get_order_details",
+        "arguments": {
+          "order_id": "#W1304208"
+        },
+        "reply": ""
+      },
+      "action_correct": false,
+      "exact_action_arguments": false
+    }
+  ]
+}
